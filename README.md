@@ -65,4 +65,4 @@ O resultado é uma estimativa para apoio ao atendimento e não substitui a anál
 
 ## Autor
 
-**Vinícius Lisboa** · [LinkedIn](https://www.linkedin.com/in/vinicius-lisboa-a5435344a/) · vinicius.lisboa.dev@gmail.com
+**Vinicius Gabriel Lisboa Silva** · [LinkedIn](https://www.linkedin.com/in/viniciuslisboa-dev/) · [GitHub](https://github.com/viniciuslisboa-dev) · vinicius.lisboa.dev@gmail.com
