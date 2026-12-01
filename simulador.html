@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de aposentadoria do RPPS do Maranhão — Prumo</title>
+  <meta name="description" content="Simule a aposentadoria do servidor estadual do Maranhão: tempo, regras de transição, valores, abono de permanência e relatório em PDF.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://prumo-ma.netlify.app/simulador.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Prumo">
+  <meta property="og:title" content="Simulador de aposentadoria do RPPS do Maranhão — Prumo">
+  <meta property="og:description" content="Simule a aposentadoria do servidor estadual do Maranhão: tempo, regras de transição, valores, abono de permanência e relatório em PDF.">
+  <meta property="og:url" content="https://prumo-ma.netlify.app/simulador.html">
+  <meta property="og:image" content="https://prumo-ma.netlify.app/img/compartilhar.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F5F0E6">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body data-pagina="simulador">
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo app-topo">
+    <div class="container">
+      <a aria-label='Prumo, página inicial' class='marca' href='/'><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16.25" fill="none" stroke="#96692E" stroke-width="1"/><path d="M17 4v9" stroke="#1F1B16" stroke-width="1.6"/><circle cx="17" cy="13" r="1.6" fill="#1F1B16"/><path d="M17 14.2l5.6 5.4L17 29.5l-5.6-9.9Z" fill="#1F1B16"/><path d="M17 14.2v15.3" stroke="#96692E" stroke-width="1"/></svg><div><b>Prumo</b><span>Simulador do RPPS do Maranhão</span></div></a>
+      <nav class="menu-acoes" aria-label="Ações">
+        <button class="botao discreto pequeno" type="button" id="bt-novo">Novo cálculo</button>
+        <button class="botao discreto pequeno" type="button" id="bt-casos">Casos salvos</button>
+        <button class="botao discreto pequeno" type="button" id="bt-ajustes">Ajustes e tabelas</button>
+        <button class="botao pequeno" type="button" id="bt-salvar">Salvar caso</button>
+        <a class='botao discreto pequeno' data-conta-link href='/entrar'>Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="app-lateral">
+      <div class="faixa-azulejo" aria-hidden="true"></div>
+      <ol class="etapas" aria-label="Etapas do cálculo">
+        <li><button type="button" data-ir="1" aria-current="step"><span class="num">1</span>Servidor</button></li>
+        <li><button type="button" data-ir="2"><span class="num">2</span>Vínculos e tempo</button></li>
+        <li><button type="button" data-ir="3"><span class="num">3</span>Remuneração</button></li>
+        <li><button type="button" data-ir="4"><span class="num">4</span>Resultado</button></li>
+        <li><button type="button" data-ir="5"><span class="num">5</span>Invalidez</button></li>
+      </ol>
+      <div class="lateral-resumo">
+        <dl>
+          <div><dt>Servidor</dt><dd id="lat-nome">Sem nome</dd></div>
+          <div><dt>Idade na data do cálculo</dt><dd id="lat-idade">—</dd></div>
+          <div><dt>Tempo de contribuição</dt><dd id="lat-tc">—</dd></div>
+          <div><dt>Ingresso no serviço público</dt><dd id="lat-ingresso">—</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <main class="app-principal" id="conteudo">
+
+      <!-- ===================== ETAPA 1: SERVIDOR ===================== -->
+      <section class="etapa ativa" data-etapa="1" aria-labelledby="t1">
+        <header>
+          <h1 id="t1">Dados do servidor</h1>
+          <p>Comece pelo básico. Os campos com asterisco são obrigatórios para o cálculo.</p>
+        </header>
+
+        <div class="bloco">
+          <div class="grade">
+            <label class="campo c-8"><span>Nome do servidor</span><input type="text" id="f-nome" autocomplete="off"></label>
+            <label class="campo c-4"><span>Matrícula</span><input type="text" id="f-matricula" autocomplete="off"></label>
+            <label class="campo c-4"><span>Sexo *</span>
+              <select id="f-sexo"><option value="">Selecione</option><option value="F">Feminino</option><option value="M">Masculino</option></select>
+            </label>
+            <label class="campo c-4"><span>Data de nascimento *</span><input type="date" id="f-nascimento"></label>
+            <label class="campo c-4"><span>Data do cálculo</span><input type="date" id="f-data"><span class="ajuda">Hoje, ou uma data futura para simular.</span></label>
+            <label class="campo c-6"><span>Cargo atual</span><input type="text" id="f-cargo" placeholder="Ex.: Professor Classe B"></label>
+            <label class="campo c-6"><span>Órgão</span>
+              <select id="f-orgao">
+                <option value="executivo">Poder Executivo (secretarias, autarquias e fundações)</option>
+                <option value="judiciario">Tribunal de Justiça</option>
+                <option value="legislativo">Assembleia Legislativa</option>
+                <option value="mp">Ministério Público</option>
+                <option value="tce">Tribunal de Contas</option>
+                <option value="defensoria">Defensoria Pública</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3>Situações que mudam as regras</h3>
+          <p class="discreto">Marque apenas se for o caso do servidor.</p>
+          <div class="marcadores" style="margin-top:0">
+            <label class="marcador"><input type="checkbox" id="f-professor"><span>Professor da educação básica que vai se aposentar só com tempo de magistério</span></label>
+            <label class="marcador"><input type="checkbox" id="f-acs"><span>Agente comunitário de saúde ou de combate às endemias</span></label>
+          </div>
+          <div class="grade" style="margin-top:1.2rem">
+            <label class="campo c-6"><span>Data de ingresso para as transições</span><input type="date" id="f-ingresso">
+              <span class="ajuda">Deixe em branco para o sistema calcular pelos vínculos efetivos sem interrupção (Portaria MTP 1.467, art. 166).</span></label>
+          </div>
+        </div>
+
+        <div class="navegacao"><span></span><button class="botao" type="button" data-ir="2">Continuar para vínculos</button></div>
+      </section>
+
+      <!-- ===================== ETAPA 2: VÍNCULOS ===================== -->
+      <section class="etapa" data-etapa="2" aria-labelledby="t2">
+        <header>
+          <h1 id="t2">Vínculos e tempo</h1>
+          <p>Cadastre cada período de trabalho: no Estado, em outros entes e no INSS (este último, só com certidão de tempo de contribuição). Períodos ao mesmo tempo contam uma vez só.</p>
+        </header>
+
+        <div id="lista-vinculos"></div>
+        <button class="botao secundario" type="button" id="bt-add-vinculo">Adicionar vínculo</button>
+
+        <h3 style="margin-top:2.2rem">Tempo apurado na data do cálculo</h3>
+        <dl class="resumo-tempo" id="resumo-tempo"></dl>
+        <p class="discreto" style="margin-top:.6rem">Contagem em dias, com ano de 365 e mês de 30 dias (Estatuto, art. 169). Tempo insalubre conta até 12/11/2019.</p>
+
+        <div class="navegacao"><button class="botao secundario" type="button" data-ir="1">Voltar</button><button class="botao" type="button" data-ir="3">Continuar para remuneração</button></div>
+      </section>
+
+      <!-- ===================== ETAPA 3: REMUNERAÇÃO ===================== -->
+      <section class="etapa" data-etapa="3" aria-labelledby="t3">
+        <header>
+          <h1 id="t3">Remuneração</h1>
+          <p>A remuneração do cargo é a base das regras com integralidade. O histórico desde 07/1994 é a base das regras pela média.</p>
+        </header>
+
+        <div class="bloco">
+          <h3>Verbas do contracheque atual</h3>
+          <p class="discreto">Marque "Entra" só nas verbas permanentes do cargo. Comissão, função gratificada, horas extras, insalubridade e indenizações ficam de fora (LC 73/2004, art. 13, § 1º).</p>
+          <div class="rolagem">
+            <table class="verbas">
+              <thead><tr><th>Verba</th><th>Valor (R$)</th><th>Entra</th><th><span class="visualmente-oculto">Remover</span></th></tr></thead>
+              <tbody id="lista-verbas"></tbody>
+              <tfoot><tr><td>Remuneração do cargo efetivo</td><td class="total" id="total-verbas">R$ 0,00</td><td colspan="2"></td></tr></tfoot>
+            </table>
+          </div>
+          <button class="botao secundario pequeno" type="button" id="bt-add-verba" style="margin-top:.8rem">Adicionar verba</button>
+          <div class="grade" style="margin-top:1.4rem">
+            <label class="campo c-6"><span>Promoção recente sem 5 anos de contribuição (R$)</span><input type="number" id="f-promocao" min="0" step="0.01" placeholder="0,00">
+              <span class="ajuda">Diferença da última promoção, se ainda não completou 5 anos (LC 73/2004, art. 22).</span></label>
+            <label class="campo c-6"><span>Contribuição previdenciária mensal atual (R$)</span><input type="number" id="f-contribuicao" min="0" step="0.01" placeholder="0,00">
+              <span class="ajuda">Usada para estimar o abono de permanência.</span></label>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3>Histórico de salários de contribuição</h3>
+          <p class="discreto">Cole uma competência por linha: mês/ano, valor e, se for do INSS, a palavra INSS. Para o 13º, use 13/ano. Aceita colar direto de planilha ou da relação de remunerações da certidão.</p>
+          <label class="campo"><span class="visualmente-oculto">Histórico</span>
+            <textarea id="f-historico" placeholder="07/1994;850,00&#10;08/1994;850,00&#10;13/1994;850,00&#10;01/1995;920,00;INSS"></textarea></label>
+          <div style="display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.8rem; align-items:center">
+            <button class="botao secundario pequeno" type="button" id="bt-gerar-hist">Preencher período com um valor</button>
+            <span class="discreto" id="info-historico"></span>
+          </div>
+        </div>
+
+        <div class="navegacao"><button class="botao secundario" type="button" data-ir="2">Voltar</button><button class="botao bronze" type="button" data-ir="4">Calcular</button></div>
+      </section>
+
+      <!-- ===================== ETAPA 4: RESULTADO ===================== -->
+      <section class="etapa" data-etapa="4" aria-labelledby="t4">
+        <header style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap">
+          <div>
+            <h1 id="t4">Resultado</h1>
+            <p id="resultado-sub">Preencha as etapas anteriores para ver o resultado.</p>
+          </div>
+          <button class="botao bronze" type="button" id="bt-relatorio">Gerar relatório em PDF</button>
+        </header>
+        <div id="resultado"></div>
+      </section>
+
+      <!-- ===================== ETAPA 5: INVALIDEZ ===================== -->
+      <section class="etapa" data-etapa="5" aria-labelledby="t5">
+        <header>
+          <h1 id="t5">Simular invalidez</h1>
+          <p>A invalidez depende do laudo da junta médica. Informe a data de início da incapacidade e a causa que constam do laudo.</p>
+        </header>
+        <div class="bloco">
+          <div class="grade">
+            <label class="campo c-4"><span>Início da incapacidade</span><input type="date" id="f-dii"></label>
+            <label class="campo c-8"><span>Causa indicada no laudo</span>
+              <select id="f-causa">
+                <option value="comum">Outras causas (proventos proporcionais)</option>
+                <option value="grave">Acidente em serviço, moléstia profissional ou doença grave da LC 73/2004, art. 24</option>
+                <option value="acs_trabalho">Agente comunitário ou de endemias: acidente ou doença do trabalho</option>
+              </select>
+            </label>
+          </div>
+          <button class="botao" type="button" id="bt-invalidez" style="margin-top:1.2rem">Calcular invalidez</button>
+        </div>
+        <div id="resultado-invalidez"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================== DIÁLOGO: CASOS ===================== -->
+  <dialog id="dlg-casos" aria-labelledby="dlg-casos-t">
+    <div class="dialogo-cabeca"><h2 id="dlg-casos-t">Casos salvos</h2><button class="icone-botao" type="button" data-fechar aria-label="Fechar">×</button></div>
+    <div class="dialogo-corpo">
+      <p class="discreto">Os casos ficam salvos neste navegador. Para levar para outro computador, exporte o arquivo e importe lá.</p>
+      <ul class="lista-casos" id="lista-casos"></ul>
+    </div>
+    <div class="dialogo-pe">
+      <label class="botao secundario pequeno" style="cursor:pointer">Importar arquivo<input type="file" id="f-importar" accept=".json" hidden></label>
+      <button class="botao secundario pequeno" type="button" id="bt-exportar">Exportar todos</button>
+    </div>
+  </dialog>
+
+  <!-- ===================== DIÁLOGO: AJUSTES ===================== -->
+  <dialog id="dlg-ajustes" aria-labelledby="dlg-ajustes-t">
+    <div class="dialogo-cabeca"><h2 id="dlg-ajustes-t">Ajustes e tabelas</h2><button class="icone-botao" type="button" data-fechar aria-label="Fechar">×</button></div>
+    <div class="dialogo-corpo">
+      <h3>Identificação no relatório</h3>
+      <div class="grade" style="margin-bottom:1.6rem">
+        <label class="campo c-8"><span>Advogado ou escritório</span><input type="text" id="a-escritorio"></label>
+        <label class="campo c-4"><span>OAB</span><input type="text" id="a-oab" placeholder="MA 00000"></label>
+      </div>
+
+      <h3>Parâmetros do cálculo</h3>
+      <div class="grade" style="margin-bottom:1.6rem">
+        <label class="campo c-4"><span>Salário mínimo atual (R$)</span><input type="number" step="0.01" id="a-minimo"></label>
+        <label class="campo c-4"><span>Teto do INSS atual (R$)</span><input type="number" step="0.01" id="a-teto"></label>
+        <label class="campo c-4"><span>Início da previdência complementar</span><input type="date" id="a-rpc"><span class="ajuda">Previc: 28/08/2025 (protocolo) ou 01/12/2025 (portaria). Conferir.</span></label>
+        <label class="campo c-6"><span>EC 47, art. 3º: redução da idade</span>
+          <select id="a-ec47"><option value="anos">Por ano completo de contribuição excedente</option><option value="dias">Dia a dia (soma de pontos)</option></select></label>
+        <label class="campo c-6"><span>EC 41, art. 2º: anos antecipados</span>
+          <select id="a-ec41"><option value="cima">Arredondar para cima (fração conta como ano)</option><option value="baixo">Só anos completos</option></select></label>
+        <label class="marcador c-12"><input type="checkbox" id="a-art22"><span>Excluir promoção sem 5 anos de contribuição (LC 73/2004, art. 22)</span></label>
+      </div>
+
+      <h3>Tabelas oficiais</h3>
+      <p class="discreto">Cole no formato mês/ano;valor, uma linha por competência. Sem os fatores, a média sai sem correção e o resultado avisa.</p>
+      <label class="campo" style="margin-bottom:1rem"><span>Fatores de atualização dos salários de contribuição <span class="ajuda" id="q-fatores"></span></span>
+        <textarea id="a-fatores" placeholder="07/1994;8,123456&#10;08/1994;7,987654"></textarea>
+        <span class="ajuda">Use a Portaria mensal do Ministério da Previdência do mês de início da aposentadoria.</span></label>
+      <div class="grade">
+        <label class="campo c-6"><span>Salário mínimo por competência <span class="ajuda" id="q-minimo"></span></span><textarea id="a-tab-minimo" placeholder="07/1994;64,79"></textarea></label>
+        <label class="campo c-6"><span>Teto do INSS por competência <span class="ajuda" id="q-teto"></span></span><textarea id="a-tab-teto" placeholder="07/1994;582,86"></textarea></label>
+      </div>
+      <div id="erros-tabelas"></div>
+    </div>
+    <div class="dialogo-pe">
+      <button class="botao perigo pequeno" type="button" id="bt-restaurar">Restaurar padrões</button>
+      <button class="botao pequeno" type="button" id="bt-salvar-ajustes">Salvar ajustes</button>
+    </div>
+  </dialog>
+
+  <!-- ===================== DIÁLOGO: PREENCHER PERÍODO ===================== -->
+  <dialog id="dlg-periodo" aria-labelledby="dlg-periodo-t">
+    <div class="dialogo-cabeca"><h2 id="dlg-periodo-t">Preencher um período</h2><button class="icone-botao" type="button" data-fechar aria-label="Fechar">×</button></div>
+    <div class="dialogo-corpo">
+      <p class="discreto">Repete o mesmo valor em todas as competências do período, incluindo o 13º de cada ano. Útil quando o salário não variou.</p>
+      <div class="grade">
+        <label class="campo c-4"><span>Primeira competência</span><input type="text" id="p-inicio" placeholder="07/1994" inputmode="numeric"></label>
+        <label class="campo c-4"><span>Última competência</span><input type="text" id="p-fim" placeholder="10/2026" inputmode="numeric"></label>
+        <label class="campo c-4"><span>Valor mensal (R$)</span><input type="text" id="p-valor" placeholder="3.500,00" inputmode="decimal"></label>
+      </div>
+    </div>
+    <div class="dialogo-pe"><button class="botao secundario pequeno" type="button" data-fechar>Cancelar</button><button class="botao bronze pequeno" type="button" id="bt-periodo-ok">Adicionar ao histórico</button></div>
+  </dialog>
+
+  <div class="notificacao" id="notificacao" role="status" aria-live="polite"></div>
+  <div id="relatorio"></div>
+
+  <div class="cookies" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
+    <p>Os seus cálculos ficam salvos apenas neste navegador, no armazenamento essencial. Não usamos cookies de publicidade. <a href='/cookies'>Saiba mais</a>.</p>
+    <div class="acoes"><button class="botao pequeno" type="button" data-ok>Entendi</button></div>
+  </div>
+  <script src="js/datas.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/tabelas.js"></script>
+  <script src="js/tempo.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/regras.js"></script>
+  <script src="js/casos.js"></script>
+  <script src="js/relatorio.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/assistente.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/simulador.js"></script>
+</body>
+</html>

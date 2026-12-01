@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato — Prumo</title>
+  <meta name="description" content="Fale com a equipe do Prumo: assinatura, dúvidas sobre o simulador de aposentadoria do RPPS do Maranhão e propostas para escritórios.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://prumo-ma.netlify.app/contato.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Prumo">
+  <meta property="og:title" content="Contato — Prumo">
+  <meta property="og:description" content="Fale com a equipe do Prumo: assinatura, dúvidas sobre o simulador de aposentadoria do RPPS do Maranhão e propostas para escritórios.">
+  <meta property="og:url" content="https://prumo-ma.netlify.app/contato.html">
+  <meta property="og:image" content="https://prumo-ma.netlify.app/img/compartilhar.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F5F0E6">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body data-pagina="contato">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="container">
+      <a aria-label='Prumo, página inicial' class='marca' href='/'><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16.25" fill="none" stroke="#96692E" stroke-width="1"/><path d="M17 4v9" stroke="#1F1B16" stroke-width="1.6"/><circle cx="17" cy="13" r="1.6" fill="#1F1B16"/><path d="M17 14.2l5.6 5.4L17 29.5l-5.6-9.9Z" fill="#1F1B16"/><path d="M17 14.2v15.3" stroke="#96692E" stroke-width="1"/></svg><div><b>Prumo</b><span>Aposentadoria do servidor do Maranhão</span></div></a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="menu" id="menu-principal" aria-label="Principal"><a href='/como-funciona'>Como funciona</a><a href='/planos'>Planos</a><a href='/guia'>Guia das regras</a><a href='/legislacao'>Legislação</a><a aria-current='page' href='/contato'>Contato</a><a data-conta-link href='/entrar'>Entrar</a><a class='botao pequeno' href='/simulador'>Abrir o simulador</a></nav>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="cabeca-pagina"><div class="container">
+      <nav class="trilha" aria-label="Você está em"><a href='/'>Início</a> / Contato</nav>
+      <h1>Fale com a equipe</h1>
+      <p>Dúvidas, assinatura, proposta para escritório ou sugestão de melhoria. Respondemos em até um dia útil.</p>
+    </div></section>
+    <div class="container conteudo">
+      <aside class="texto-longo">
+        <h2 style="font-size:1.6rem">Outros canais</h2>
+        <p><b>E-mail</b><br>vinicius.lisboa.dev@gmail.com</p>
+        <p><b>WhatsApp</b><br><a href="https://wa.me/5598991094467" target="_blank" rel="noopener">(98) 99109-4467</a></p>
+        <p><b>Atendimento</b><br>Segunda a sexta, das 8h às 18h.</p>
+        <p class="discreto">Este formulário não guarda os seus dados: ele só monta a mensagem e abre o WhatsApp ou o seu programa de e-mail.</p>
+      </aside>
+      <form class="form-contato" id="form-contato" novalidate>
+        <div class="grade">
+          <label class="campo c-8"><span>Seu nome</span><input type="text" name="nome" required autocomplete="name"></label>
+          <label class="campo c-4"><span>OAB (opcional)</span><input type="text" name="oab" placeholder="MA 00000"></label>
+          <label class="campo c-12"><span>Assunto</span>
+            <select name="assunto">
+              <option>Dúvida sobre o simulador</option><option>Quero assinar o plano Mensal</option><option>Quero assinar o plano Anual</option>
+              <option>Quero o plano Avulso</option><option>Plano para escritório</option><option>Encontrei um erro em uma regra</option>
+              <option>Pedido sobre meus dados pessoais (LGPD)</option><option>Cancelamento ou arrependimento</option>
+            </select></label>
+          <label class="campo c-12"><span>Mensagem</span><textarea name="mensagem" style="font-family:var(--sans);font-size:.95rem" required></textarea></label>
+          <fieldset class="c-12" style="border:0;padding:0;margin:0;display:flex;gap:1.4rem;flex-wrap:wrap">
+            <legend class="campo" style="font-weight:600;font-size:.88rem;margin-bottom:.5rem">Enviar por</legend>
+            <label class="marcador"><input type="radio" name="canal" value="whatsapp" checked><span>WhatsApp</span></label>
+            <label class="marcador"><input type="radio" name="canal" value="email"><span>E-mail</span></label>
+          </fieldset>
+          <p class="c-12 discreto" style="margin:0">Ao enviar, você concorda com a <a href='/privacidade'>política de privacidade</a>. Não envie dados de clientes por aqui.</p>
+          <div class="c-12"><button class="botao bronze" type="submit">Enviar mensagem</button></div>
+        </div>
+      </form>
+    </div>
+  </main>
+  <footer class="rodape">
+    <div class="container">
+      <div class="grade-rodape">
+        <div>
+          <a class='marca' href='/'><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16.25" fill="none" stroke="#96692E" stroke-width="1"/><path d="M17 4v9" stroke="#1F1B16" stroke-width="1.6"/><circle cx="17" cy="13" r="1.6" fill="#1F1B16"/><path d="M17 14.2l5.6 5.4L17 29.5l-5.6-9.9Z" fill="#1F1B16"/><path d="M17 14.2v15.3" stroke="#96692E" stroke-width="1"/></svg><div><b>Prumo</b><span>Aposentadoria do servidor do Maranhão</span></div></a>
+          <p>Simulador das regras de aposentadoria do Regime Próprio de Previdência Social do Estado do Maranhão, feito para advogados e profissionais que atendem servidores estaduais.</p>
+        </div>
+        <div><h4>Produto</h4><ul><li><a href='/simulador'>Simulador</a></li><li><a href='/como-funciona'>Como funciona</a></li><li><a href='/planos'>Planos</a></li><li><a href='/sobre'>Sobre o Prumo</a></li></ul></div>
+        <div><h4>Conteúdo</h4><ul><li><a href='/guia'>Guia das regras</a></li><li><a href='/legislacao'>Legislação</a></li><li><a href='/perguntas-frequentes'>Perguntas frequentes</a></li><li><a href='/contato'>Contato</a></li></ul></div>
+        <div><h4>Legal</h4><ul><li><a href='/termos'>Termos de uso</a></li><li><a href='/privacidade'>Política de privacidade</a></li><li><a href='/cookies'>Política de cookies</a></li><li><a href='/aviso-legal'>Aviso legal</a></li></ul></div>
+      </div>
+      <div class="base">
+        <p>© <span data-ano>2026</span> Prumo. Fornecedor: Vinícius Gabriel Lisboa Silva, CPF 617.687.683-40, atendimento on-line, São Luís/MA. E-mail: vinicius.lisboa.dev@gmail.com. WhatsApp: (98) 99109-4467.</p>
+        <p>O Prumo não presta serviços de advocacia. As simulações não substituem a análise do órgão concessor nem o parecer de advogado.</p>
+      </div>
+    </div>
+  </footer>
+  <div class="cookies" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
+    <p>Usamos apenas o armazenamento essencial do navegador para guardar seus cálculos e preferências. Não usamos cookies de publicidade. <a href='/cookies'>Saiba mais</a>.</p>
+    <div class="acoes"><button class="botao pequeno" type="button" data-ok>Entendi</button><a class='botao secundario pequeno' href='/privacidade'>Privacidade</a></div>
+  </div>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

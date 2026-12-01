@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prumo — Cálculo de aposentadoria do servidor estadual do Maranhão</title>
+  <meta name="description" content="Simulador de aposentadoria do RPPS do Maranhão para advogados: testa todas as regras, mostra quando cada uma é cumprida e gera o relatório com o fundamento legal.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://prumo-ma.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Prumo">
+  <meta property="og:title" content="Prumo — Cálculo de aposentadoria do servidor estadual do Maranhão">
+  <meta property="og:description" content="Simulador de aposentadoria do RPPS do Maranhão para advogados: testa todas as regras, mostra quando cada uma é cumprida e gera o relatório com o fundamento legal.">
+  <meta property="og:url" content="https://prumo-ma.netlify.app/">
+  <meta property="og:image" content="https://prumo-ma.netlify.app/img/compartilhar.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F5F0E6">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Prumo", "url": "https://prumo-ma.netlify.app", "logo": "https://prumo-ma.netlify.app/img/favicon.svg", "email": "vinicius.lisboa.dev@gmail.com", "areaServed": "Maranhão, Brasil"}, {"@type": "SoftwareApplication", "name": "Prumo — Simulador de aposentadoria do RPPS do Maranhão", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "url": "https://prumo-ma.netlify.app/simulador.html", "description": "Simulador das regras de aposentadoria dos servidores públicos estaduais do Maranhão, com relatório e fundamento legal.", "offers": [{"@type": "Offer", "name": "Mensal", "price": "39.90", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Anual", "price": "399.00", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Avulso", "price": "19.90", "priceCurrency": "BRL"}]}]}</script>
+</head>
+<body data-pagina="inicio">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="container">
+      <a aria-label='Prumo, página inicial' class='marca' href='/'><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16.25" fill="none" stroke="#96692E" stroke-width="1"/><path d="M17 4v9" stroke="#1F1B16" stroke-width="1.6"/><circle cx="17" cy="13" r="1.6" fill="#1F1B16"/><path d="M17 14.2l5.6 5.4L17 29.5l-5.6-9.9Z" fill="#1F1B16"/><path d="M17 14.2v15.3" stroke="#96692E" stroke-width="1"/></svg><div><b>Prumo</b><span>Aposentadoria do servidor do Maranhão</span></div></a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="menu" id="menu-principal" aria-label="Principal"><a href='/como-funciona'>Como funciona</a><a href='/planos'>Planos</a><a href='/guia'>Guia das regras</a><a href='/legislacao'>Legislação</a><a href='/contato'>Contato</a><a data-conta-link href='/entrar'>Entrar</a><a class='botao pequeno' href='/simulador'>Abrir o simulador</a></nav>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="heroi">
+      <div class="container">
+        <div>
+          <span class="selo-topo entrar d1"><i aria-hidden="true"></i>Atualizado com a EC 140, de outubro de 2026</span>
+          <h1 class="entrar d2">A aposentadoria do servidor do Maranhão, calculada <em>regra por regra</em>.</h1>
+          <p class="chamada entrar d3">Informe os vínculos e a remuneração. O Prumo testa todas as regras do RPPS estadual, mostra a data em que cada uma é cumprida e entrega o relatório com o fundamento legal de cada valor.</p>
+          <div class="acoes entrar d4">
+            <a class='botao bronze' href='/simulador'>Começar um cálculo</a>
+            <a class='botao secundario' href='/simulador?exemplo=1'>Ver um cálculo pronto</a>
+          </div>
+          <div class="fatos entrar d5">
+            <div><b>15</b><span>regras testadas em cada caso</span></div>
+            <div><b>3</b><span>datas de corte: 1998, 2003 e 2019</span></div>
+            <div><b>1</b><span>relatório com a lei de cada linha</span></div>
+          </div>
+        </div>
+
+        <div class="vitrine entrar d3">
+          <div class="moldura" aria-hidden="true"></div>
+          <div class="quadro-arte">
+            <img src="img/casaroes.svg" alt="Ilustração de sobrados com fachadas de azulejos do Centro Histórico de São Luís" width="640" height="560">
+            <span class="selo-canto">São Luís, MA</span>
+          </div>
+          <div class="cartao-flutuante" aria-label="Exemplo de resultado">
+            <div class="titulo"><b>Quadro de regras</b><small>exemplo</small></div>
+            <div class="linha"><div><span>EC 47/2005, art. 3º</span><strong>R$ 8.000,00</strong></div><div class="barra ok animar"><i style="width:100%"></i></div></div>
+            <div class="linha"><div><span>Regra permanente por idade</span><strong>R$ 5.058,06</strong></div><div class="barra parcial animar"><i style="width:84%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao papel">
+      <div class="container">
+        <div class="cabeca-secao">
+          <h2>Do cadastro ao relatório, em quatro etapas</h2>
+          <p>Os dados digitados ficam no seu navegador. O cálculo é feito no seu computador, sem enviar informações do servidor para nenhum lugar.</p>
+        </div>
+        <ol class="etapas-linha">
+          <li><h3>Servidor</h3><p>Sexo, nascimento, cargo e órgão. Indique se é professor da educação básica ou agente comunitário.</p></li>
+          <li><h3>Vínculos</h3><p>Cada período no Estado, em outros entes ou no INSS, com licenças sem vencimento e tempo insalubre.</p></li>
+          <li><h3>Remuneração</h3><p>As verbas do contracheque e o histórico de contribuições desde julho de 1994.</p></li>
+          <li><h3>Resultado</h3><p>Quadro de regras, valores, abono de permanência e relatório em PDF.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao escuro">
+      <div class="faixa-padrao" aria-hidden="true"></div>
+      <div class="container mostra">
+        <div>
+          <h2>Cada número com a conta e a lei ao lado</h2>
+          <p>O resultado foi pensado para o advogado conferir, explicar ao cliente e anexar ao requerimento.</p>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.5"/><path d="M6 10.3l2.6 2.5L14 7.5"/></svg><span>Tempo de contribuição, de serviço público, de carreira e de cargo, contados em dias.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.5"/><path d="M6 10.3l2.6 2.5L14 7.5"/></svg><span>Situação de cada regra: cumprida, a cumprir em data certa ou fora de alcance.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.5"/><path d="M6 10.3l2.6 2.5L14 7.5"/></svg><span>Média dos 80% maiores salários, integralidade, proporcionalidade e redutores, passo a passo.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.5"/><path d="M6 10.3l2.6 2.5L14 7.5"/></svg><span>Abono de permanência desde quando é devido e estimativa dos atrasados.</span></li>
+          </ul>
+          <a class='botao claro' href='/simulador?exemplo=1'>Abrir o exemplo completo</a>
+        </div>
+        <div class="tela-amostra" aria-label="Amostra da tela de resultado">
+          <div class="resumo">
+            <div class="forte"><small>Regra mais vantajosa já cumprida</small><b>R$ 8.000,00</b><small>EC 47/2005, art. 3º, com paridade</small></div>
+            <div class="claro"><small>Abono de permanência</small><b>23/10/2021</b><small>Devido desde essa data</small></div>
+          </div>
+          <div class="item"><span>Transição da EC 47/2005, art. 3º <span class="selo paridade">paridade</span></span><strong>R$ 8.000,00</strong><div class="barra ok"><i style="width:100%"></i></div></div>
+          <div class="item"><span>Transição da EC 41/2003, art. 6º <span class="selo paridade">paridade</span></span><strong>R$ 8.000,00</strong><div class="barra ok"><i style="width:100%"></i></div></div>
+          <div class="item"><span>Regra permanente por idade <span class="selo futura">em 03/03/2028</span></span><strong>R$ 5.058,06</strong><div class="barra parcial"><i style="width:84%"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <div class="cabeca-secao">
+          <h2>Para quem atende servidores estaduais</h2>
+          <p>Educação, Saúde, Segurança, Fazenda, Judiciário, Legislativo, Ministério Público e Tribunal de Contas seguem as mesmas regras do RPPS do Maranhão.</p>
+        </div>
+        <div class="publico">
+          <article><h3>Advogados previdenciaristas</h3><p>Planejamento de aposentadoria, revisão de proventos e cobrança de abono de permanência com cálculo documentado.</p></article>
+          <article><h3>Sindicatos e associações</h3><p>Atendimento rápido aos filiados, com um relatório padronizado para cada caso.</p></article>
+          <article><h3>Recursos humanos dos órgãos</h3><p>Conferência de requisitos antes de montar o processo de aposentadoria.</p></article>
+          <article><h3>Servidores</h3><p>Uma noção clara de quando e com quanto pode se aposentar, para levar ao advogado.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao papel">
+      <div class="container">
+        <div class="cabeca-secao">
+          <h2>Planos simples, sem fidelidade</h2>
+          <p>Todos os planos usam as mesmas regras e geram o mesmo relatório. Cancele quando quiser.</p>
+        </div>
+        <div class="planos">
+          <article class="plano">
+            <h3>Avulso</h3><p class="para">Para um caso pontual</p>
+            <div class="preco">R$ 19,90</div><p class="obs">por relatório</p>
+            <ul><li>Um cálculo completo</li><li>Relatório em PDF com fundamento legal</li><li>Simulação de invalidez</li></ul>
+            <a class='botao secundario' href='/pagamento?plano=avulso'>Comprar um relatório</a>
+          </article>
+          <article class="plano destaque">
+            <span class="etiqueta">Mais escolhido</span>
+            <h3>Mensal</h3><p class="para">Para quem atende servidores toda semana</p>
+            <div class="preco">R$ 39,90</div><p class="obs">por mês, sem fidelidade</p>
+            <ul><li>Cálculos e relatórios ilimitados</li><li>Casos salvos e reabertos quando quiser</li><li>Relatório com o nome do escritório</li><li>Atualização das regras e tabelas</li></ul>
+            <a class='botao bronze' href='/pagamento?plano=mensal'>Assinar o mensal</a>
+          </article>
+          <article class="plano">
+            <h3>Anual</h3><p class="para">Dois meses de economia</p>
+            <div class="preco">R$ 399</div><p class="obs">por ano, equivale a R$ 33,25 por mês</p>
+            <ul><li>Tudo do plano mensal</li><li>Atendimento prioritário</li><li>Pagamento único</li></ul>
+            <a class='botao secundario' href='/pagamento?plano=anual'>Assinar o anual</a>
+          </article>
+        </div>
+        <div class="faixa-teste"><p><b>Teste grátis por 7 dias.</b> Crie a sua conta e calcule os seus casos sem pagar nada. Sem cartão, sem Pix e sem renovação automática.</p><a class='botao bronze' href='/entrar?aba=cadastro'>Começar o teste grátis</a></div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <div class="cabeca-secao simples"><h2>Perguntas frequentes</h2></div>
+        <div class="perguntas">
+          <details><summary>O Maranhão fez a reforma da previdência?</summary><div><p>Não nas regras de aposentadoria. A Lei Complementar estadual 219/2019 mudou só as contribuições e a pensão. Por isso valem as regras anteriores à EC 103/2019, consolidadas no Anexo II da Portaria MTP 1.467/2022.</p></div></details>
+          <details><summary>Os dados dos meus clientes ficam salvos onde?</summary><div><p>No seu navegador. O cálculo roda no seu computador e nada é enviado para servidores do Prumo. Você pode exportar os casos em um arquivo para usar em outro computador.</p></div></details>
+          <details><summary>O relatório substitui o parecer do advogado?</summary><div><p>Não. O relatório organiza os dados e mostra a conta e o fundamento de cada regra. A análise jurídica do caso continua sendo do advogado.</p></div></details>
+          <details><summary>Como a média é corrigida?</summary><div><p>Pelo mesmo índice usado pelo INSS, conforme a Portaria mensal de atualização dos salários de contribuição. Você cola a tabela uma vez e ela fica salva.</p></div></details>
+        </div>
+        <p style="margin-top:1.6rem"><a href='/perguntas-frequentes'>Ver todas as perguntas</a></p>
+      </div>
+    </section>
+
+    <section class="secao" style="padding-top:0">
+      <div class="container">
+        <div class="chamada-final">
+          <div>
+            <h2>Faça o primeiro cálculo agora</h2>
+            <p>Comece com o exemplo pronto ou com os dados de um cliente. A Sofia, assistente do Prumo, indica o que preencher em cada etapa.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem">
+              <a class='botao bronze' href='/simulador'>Começar um cálculo</a>
+              <a class='botao secundario' href='/contato'>Falar com a equipe</a>
+            </div>
+          </div>
+          <div class="padrao" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="container">
+      <div class="grade-rodape">
+        <div>
+          <a class='marca' href='/'><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16.25" fill="none" stroke="#96692E" stroke-width="1"/><path d="M17 4v9" stroke="#1F1B16" stroke-width="1.6"/><circle cx="17" cy="13" r="1.6" fill="#1F1B16"/><path d="M17 14.2l5.6 5.4L17 29.5l-5.6-9.9Z" fill="#1F1B16"/><path d="M17 14.2v15.3" stroke="#96692E" stroke-width="1"/></svg><div><b>Prumo</b><span>Aposentadoria do servidor do Maranhão</span></div></a>
+          <p>Simulador das regras de aposentadoria do Regime Próprio de Previdência Social do Estado do Maranhão, feito para advogados e profissionais que atendem servidores estaduais.</p>
+        </div>
+        <div><h4>Produto</h4><ul><li><a href='/simulador'>Simulador</a></li><li><a href='/como-funciona'>Como funciona</a></li><li><a href='/planos'>Planos</a></li><li><a href='/sobre'>Sobre o Prumo</a></li></ul></div>
+        <div><h4>Conteúdo</h4><ul><li><a href='/guia'>Guia das regras</a></li><li><a href='/legislacao'>Legislação</a></li><li><a href='/perguntas-frequentes'>Perguntas frequentes</a></li><li><a href='/contato'>Contato</a></li></ul></div>
+        <div><h4>Legal</h4><ul><li><a href='/termos'>Termos de uso</a></li><li><a href='/privacidade'>Política de privacidade</a></li><li><a href='/cookies'>Política de cookies</a></li><li><a href='/aviso-legal'>Aviso legal</a></li></ul></div>
+      </div>
+      <div class="base">
+        <p>© <span data-ano>2026</span> Prumo. Fornecedor: Vinícius Gabriel Lisboa Silva, CPF 617.687.683-40, atendimento on-line, São Luís/MA. E-mail: vinicius.lisboa.dev@gmail.com. WhatsApp: (98) 99109-4467.</p>
+        <p>O Prumo não presta serviços de advocacia. As simulações não substituem a análise do órgão concessor nem o parecer de advogado.</p>
+      </div>
+    </div>
+  </footer>
+  <div class="cookies" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
+    <p>Usamos apenas o armazenamento essencial do navegador para guardar seus cálculos e preferências. Não usamos cookies de publicidade. <a href='/cookies'>Saiba mais</a>.</p>
+    <div class="acoes"><button class="botao pequeno" type="button" data-ok>Entendi</button><a class='botao secundario pequeno' href='/privacidade'>Privacidade</a></div>
+  </div>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/assistente.js"></script>
+</body>
+</html>
